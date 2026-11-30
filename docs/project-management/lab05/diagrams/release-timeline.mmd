@@ -1,0 +1,29 @@
+gantt
+    title TechStore Release Timeline & Sprint Plan
+    dateFormat YYYY-MM-DD
+    
+    section Release 1 (MVP)
+    Sprint 1: Reg/Auth: s1, 2026-01-01, 14d
+    Sprint 2: Catalog: s2, after s1, 14d
+    Sprint 3: Cart: s3, after s2, 14d
+    Sprint 4: Checkout+Deploy: s4, after s3, 14d
+    R1 Release Gate: crit, r1gate, after s4, 1d
+    
+    section Release 2 (Admin)
+    Sprint 5: Admin Panel: s5, after r1gate, 21d
+    R2 Release Gate: crit, r2gate, after s5, 1d
+    
+    section Reserve & Testing
+    Sprint 6: Testing+Fixes: s6, after r2gate, 14d
+    Course End: crit, course, after s6, 1d
+    
+    section Capacity Tracking
+    Nominal: cap1, 2026-01-01, 105d
+    Deductions: crit, cap2, 2026-01-01, 105d
+    Net Available: cap3, 2026-01-01, 105d
+    
+    section Milestones
+    GitHub Repo Ready: mile1, 2026-01-01, 0d
+    PostgreSQL Ready: mile2, 2026-01-08, 0d
+    R1 Candidate: mile3, 2026-02-26, 0d
+    R2 Release: mile4, 2026-03-26, 0d

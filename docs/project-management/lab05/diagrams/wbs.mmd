@@ -1,0 +1,38 @@
+graph TD
+    A["TechStore Жоба<br/>R1+R2: 455 сағ<br/> 15 апта"] --> B["1. Пайдалану функциялары<br/>R1: 240 сағ"]
+    A --> C["2. Admin функциялары<br/>R2: 65 сағ"]
+    A --> D["3. Миграция деректері<br/>R1–R2: 30 сағ"]
+    A --> E["4. Құжаттау<br/>R1–R2: 43 сағ"]
+    A --> F["5. Инфраструктура & CI/CD<br/>R1–R2: 65 сағ"]
+    A --> G["Резерв & Testing<br/>12 сағ"]
+    
+    B --> B1["2.1 Регистрация/Авторизация<br/>TS-01, TS-02<br/>90 сағ"]
+    B --> B2["2.2 Каталог & Поиск<br/>TS-03, TS-04<br/>130 сағ"]
+    B --> B3["2.3 Корзина<br/>TS-05, TS-06<br/>70 сағ"]
+    B --> B4["2.4 Оформление & Статус<br/>TS-07, TS-08<br/>80 сағ"]
+    
+    C --> C1["2.5 Product Management<br/>TS-09<br/>30 сағ"]
+    C --> C2["2.6 Order Management<br/>TS-11<br/>15 сағ"]
+    C --> C3["2.7 User Management<br/>TS-10<br/>20 сағ"]
+    
+    D --> D1["3.1 Migration Scripts<br/>15 сағ"]
+    D --> D2["3.2 Data Validation<br/>10 сағ"]
+    D --> D3["3.3 Backup & Recovery<br/>5 сағ"]
+    
+    E --> E1["4.1 API Documentation<br/>15 сағ"]
+    E --> E2["4.2 User Guide<br/>10 сағ"]
+    E --> E3["4.3 Admin Manual<br/>8 сағ"]
+    E --> E4["4.4 Deployment Guide<br/>10 сағ"]
+    
+    F --> F1["5.1 Docker Setup<br/>20 сағ"]
+    F --> F2["5.2 Jenkins Pipeline<br/>25 сағ"]
+    F --> F3["5.3 Monitoring<br/>10 сағ"]
+    F --> F4["5.4 Testing & Validation<br/>10 сағ"]
+    
+    style A fill:#ff6b6b
+    style B fill:#4ecdc4
+    style C fill:#45b7d1
+    style D fill:#ffa502
+    style E fill:#95e1d3
+    style F fill:#f38181
+    style G fill:#ffffcc

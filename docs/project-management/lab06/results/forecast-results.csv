@@ -1,0 +1,4 @@
+scenario,backlog_size,p50_weeks,p70_weeks,p85_weeks,p95_weeks,mean_weeks,prob_15weeks
+Full Backlog,18,10,11,12,14,10.5765,99.13
+MVP (8 items),8,5,5,6,7,4.9163,100.0
+R1+R2 (13 items),13,10,11,12,14,7.638583333333333,99.13

@@ -1,0 +1,32 @@
+graph LR
+    TechStore["TechStore Жоба<br/>R1+R2"] --> Payment["DEP-001: Payment Gateway<br/>Stripe/Kaspi<br/>⏳ Неделя 7"]
+    TechStore --> Email["DEP-002: Email Service<br/>SendGrid SMTP<br/>⏳ Неделя 7"]
+    TechStore --> GitHub["DEP-003: GitHub Repo<br/>Code hosting + CI/CD<br/>✅ Неделя 1"]
+    TechStore --> Database["DEP-004: PostgreSQL<br/>Data persistence<br/>✅ Неделя 2"]
+    TechStore --> Docker["DEP-005: Docker Runtime<br/>Containerization<br/>✅ Неделя 1"]
+    
+    Payment --> TS07["TS-07: Оформление<br/>Checkout"]
+    Email --> TS01["TS-01: Регистрация"]
+    Email --> TS07
+    Email --> TS08["TS-08: Отслеживание"]
+    Email --> TS11["TS-11: Order Management"]
+    
+    GitHub --> CI["Jenkins Pipeline<br/>Build + Deploy"]
+    Database --> Cat["TS-03: Каталог<br/>Data Storage"]
+    Database --> TS09["TS-09: Product Mgmt"]
+    
+    Docker --> CI
+    Docker --> Containers["Frontend<br/>Backend<br/>Database<br/>Nginx"]
+    
+    CI --> Prod["Production<br/>Deployment"]
+    Containers --> Prod
+    
+    style Payment fill:#ff6b6b
+    style Email fill:#ff6b6b
+    style GitHub fill:#4ecdc4
+    style Database fill:#4ecdc4
+    style Docker fill:#4ecdc4
+    style TechStore fill:#ffffcc
+    style TS07 fill:#95e1d3
+    style CI fill:#ffa502
+    style Prod fill:#95e1d3

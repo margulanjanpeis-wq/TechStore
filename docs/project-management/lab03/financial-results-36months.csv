@@ -1,0 +1,5 @@
+scenario,tco_tge,benefit_tge,net_profit_tge,roi_percent,npv_tge,payback_months,horizon
+Baseline,6051000,14350000,8299000,137.2,6588561,18,36 months
+High Costs (+30%),7866300,14350000,6483700,82.4,4937176,22,36 months
+Low Benefit (-50%),6051000,7175000,1124000,18.6,541972,31,36 months
+Combined Critical,7866300,7175000,-691300,-8.8,-1109413,36,36 months

@@ -1,0 +1,59 @@
+======================================================================
+MONTE CARLO FORECAST EXECUTION LOG
+======================================================================
+Execution Date: 2026-11-30 14:24:33
+Dataset Type: SYNTHETIC DEMONSTRATION
+Simulations: 10,000
+Random Seed: 42
+Throughput Data Points: 26
+Mean Throughput: 1.77 items/week
+
+======================================================================
+FULL BACKLOG (18 ITEMS)
+======================================================================
+P50 (50% probability):  10 weeks
+P70 (70% probability):  11 weeks
+P85 (85% probability):  12 weeks
+P95 (95% probability):  14 weeks
+Mean Duration:           10.6 weeks
+Median Duration:         10.0 weeks
+
+Probability by Week:
+  Week  2:   0.0%
+  Week  4:   0.0%
+  Week  6:   0.1%
+  Week  8:  11.2%
+  Week 10:  51.5%
+  Week 12:  85.7%
+  Week 14:  97.5%
+  Week 15:  99.1%
+  Week 16:  99.8%
+  Week 18:  99.9%
+  Week 20: 100.0%
+
+======================================================================
+MVP ONLY (8 ITEMS)
+======================================================================
+P50 (50% probability):   5 weeks
+P70 (70% probability):   5 weeks
+P85 (85% probability):   6 weeks
+P95 (95% probability):   7 weeks
+Mean Duration:            4.9 weeks
+Median Duration:          5.0 weeks
+
+Probability by Week:
+  Week  2:   0.0%
+  Week  4:  40.9%
+  Week  6:  90.0%
+  Week  8:  99.2%
+  Week 10:  99.9%
+
+======================================================================
+INTERPRETATION
+======================================================================
+Course Duration: 15 weeks
+Full Backlog (18): 99.1% chance to complete
+MVP (8):          100.0% chance to complete
+
+RECOMMENDATION: MVP + R2 (13 items) = 85% probability by week 11
+======================================================================
