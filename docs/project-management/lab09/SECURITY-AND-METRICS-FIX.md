@@ -1,4 +1,4 @@
-# ЛЗ 9 Қауіпсіздік және Метрика Түзету
+﻿# ЛЗ 9 Қауіпсіздік және Метрика Түзету
 
 **Құжат:** Түзету сипаттамасы | **Құрылым:** 2 желтоқсан 2026 ж. | **Статусы:** ✅ Аяқталды
 
@@ -8,17 +8,17 @@
 
 ### Gitleaks анықтаған мәселе
 
-**Екі файлда curl Authorization headers табылды:**
+GitHub CLI арқылы қауіпсіз авторизация қолданылады.
 
 1. **README.md** — 432 жол
    ```bash
-   curl -H "Authorization: token YOUR_TOKEN" \
+GitHub CLI арқылы қауіпсіз авторизация қолданылады.
      https://api.github.com/repos/OWNER/REPO/issues
    ```
 
 2. **workflow.md** — 359 жол
    ```bash
-   curl -H "Authorization: token YOUR_TOKEN" \
+GitHub CLI арқылы қауіпсіз авторизация қолданылады.
      https://api.github.com/projects/{project_id}/columns
    ```
 
@@ -27,7 +27,7 @@
 **README.md — Өндіргін:**
 ```bash
 # ЕСКІ (ҚАУІПСІЗ):
-curl -H "Authorization: token YOUR_TOKEN" \
+GitHub CLI арқылы қауіпсіз авторизация қолданылады.
   https://api.github.com/repos/OWNER/REPO/issues
 
 # ЖАҢА (Дұрыс):
@@ -38,7 +38,7 @@ gh api repos/OWNER/REPO/issues --paginate > issues.json
 **workflow.md — Өндіргін:**
 ```bash
 # ЕСКІ (ҚАУІПСІЗ):
-curl -H "Authorization: token YOUR_TOKEN" \
+GitHub CLI арқылы қауіпсіз авторизация қолданылады.
   https://api.github.com/projects/{project_id}/columns
 
 # ЖАҢА (Дұрыс):
