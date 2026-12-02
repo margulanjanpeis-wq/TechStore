@@ -1,0 +1,12 @@
+mitigation_id,risk_id,risk_name,task_description,owner,start_week,target_week,hours,acceptance_criteria,priority,status,cve_reference
+MIT01,R20,python-jose CRITICAL,python-jose 3.3.0 -> 3.3.1 upgrade + JWT token forge testing,Backend团队,Апта 1,Апта 3,7,"python-jose >= 3.3.1; Trivy: 0 CVE-2024-33663; Unit tests 100%; Penetration test OK",CRITICAL,Өндіге,CVE-2024-33663 & CVE-2026-85394
+MIT02,R20,python-multipart HIGH DoS,python-multipart 0.0.6 -> 0.0.7 upgrade + DoS vulnerability testing,Backend团队,Апта 1,Апта 2,8,"python-multipart >= 0.0.7; Trivy: 0 HIGH; DoS test failed; File limit 5MB; Load test 100 uploads OK",HIGH,Өндіге,CVE-2024-24762; CVE-2024-53981; CVE-2026-24486; CVE-2026-42561; CVE-2026-53539
+MIT03,R07,nginx SSL private key,Assessment: key in use? If yes: generate new cert + key; If no: .gitignore + remove,DevOps團隊,Апта 1,Апта 2,7,"Key status verified; Gitleaks: 0 private-key; nginx TLS OK; Rotation protocol established",CRITICAL,Өндіге,private-key in nginx/ssl/key.pem
+MIT04,R02,Өндіру қырсығы,FastAPI құжатын оқу және prototip API орындау,Мархулан Әзіршіл,Апта 1,Апта 2,8,API endpoint 3 (GET /products, POST /auth, GET /user) орындалды және unit test 90% құрылды,HIGH,Мониторинг,—
+MIT05,R06,Python requirements,Python 3.11 venv құру және dependencies орнату,Мархулан Әзіршіл,Апта 1,Апта 1,3,"requirements.txt: 15 package, pip check: 0 conflict, venv тести өндіпіт",HIGH,Мониторинг,—
+MIT06,R18,Test suite,pytest орнату және 10 unit test жазу,Мархулан Әзіршіл,Апта 2,Апта 4,12,"pytest: 10 test passed, coverage >= 70%, CI/CD pipeline құрылды",HIGH,Мониторинг,—
+MIT07,R13,Database slow,Database query анализі және индекс құру,DBA,Апта 3,Апта 4,5,"EXPLAIN ANALYZE: query < 500ms, индекс үлкен таблицадан құрылды",MEDIUM,Мониторинг,—
+MIT08,R09,React components,Tailwind CSS құжатын оқу және Storybook құру,Frontend,Апта 2,Апта 3,8,"Storybook: 10 компонент қайта ашылады, CSS класстар дәл, design system құрылды",MEDIUM,Мониторинг,—
+MIT09,R14,CSRF attacks,CSRF token іске асу және тестеу,Backend,Апта 3,Апта 4,4,"CSRF token: POST әрбір өндіргі, Burp Suite тексеулі өндіпіт",HIGH,Мониторинг,—
+MIT10,R03,API integration,API design document құру және mock testing,Backend,Апта 2,Апта 3,5,"API spec: OpenAPI 3.0, mock server: 5 endpoint тести өндіпіт",MEDIUM,Мониторинг,—
+

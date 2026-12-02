@@ -1,0 +1,32 @@
+graph TD
+    subgraph HIGH["ІЖЕ ІЕЛ — ЖОҒАРЫ ӘСЕРІ"]
+        R02["R02: Өндіру қырсығы<br/>ықтималдық 50%<br/>EMV 375K ТҒ"]
+        R20["R20: Деректер ақындау<br/>ықтималдық 60%<br/>EMV 720K ТҒ"]
+        R06["R06: Python талаптар<br/>ықтималдық 55%<br/>EMV 275K ТҒ"]
+        R18["R18: Test покрытісі<br/>ықтималдық 55%<br/>EMV 330K ТҒ"]
+        R14["R14: CSRF attacks<br/>ықтималдық 50%<br/>EMV 400K ТҒ"]
+    end
+    
+    subgraph MEDIUM["ОРТА ІЕЛ — ОРТА ӘСЕРІ"]
+        R01["R01: Deployment қателері<br/>ықтималдық 60%<br/>EMV 300K ТҒ"]
+        R03["R03: API интеграция<br/>ықтималдық 40%<br/>EMV 160K ТҒ"]
+        R04["R04: Database backup<br/>ықтималдық 35%<br/>EMV 210K ТҒ"]
+        R09["R09: React компоненттер<br/>ықтималдық 50%<br/>EMV 175K ТҒ"]
+        R13["R13: Database slow<br/>ықтималдық 45%<br/>EMV 270K ТҒ"]
+    end
+    
+    subgraph LOW["ІЖЕ ІЕЛ — АЗ ӘСЕРІ"]
+        R08["R08: Коммуникация<br/>ықтималдық 25%<br/>EMV 100K ТҒ"]
+        R10["R10: Талаптар өзгеруі<br/>ықтималдық 35%<br/>EMV 175K ТҒ"]
+        R15["R15: Курс ауысуы<br/>ықтималдық 20%<br/>EMV 40K ТҒ"]
+    end
+    
+    MIT["ТҮЗЕТУ ҚАЖЕТ"]
+    HIGH --> MIT
+    MEDIUM --> MIT
+    LOW --> MIT
+    
+    style HIGH fill:#ff6b6b,stroke:#c92a2a
+    style MEDIUM fill:#ffa94d,stroke:#e67700
+    style LOW fill:#90ee90,stroke:#228b22
+    style MIT fill:#87ceeb,stroke:#1e90ff

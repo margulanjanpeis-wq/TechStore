@@ -1,0 +1,24 @@
+risk_id,risk_name,probability,financial_impact_tge,emv_tge,category,notes
+R20,Деректер ақындау/breach,0.60,1500000,900000,Security,"SQL injection, XSS, CSRF, құпия ақындау (Trivy)"
+R07,Құпия кілттер Git-те,0.60,1000000,600000,Security,"Private key nginx/ssl/key.pem (Gitleaks)"
+R14,CSRF/XSS атакасы,0.50,800000,400000,Security,"Қауіпсіздік уязвимость"
+R02,Өндіру қырсығы,0.50,750000,375000,Development,"Python/FastAPI білік аз"
+R18,Test coverage < 70%,0.55,600000,330000,Development,"pytest орнатау, unit test"
+R01,Deployment қателері,0.60,500000,300000,Technical,"Docker орнату қателігі"
+R06,Python requirements конфликті,0.55,500000,275000,Development,"pip conflicts"
+R13,Database query performance,0.45,600000,270000,Development,"1000+ өндіктерінің нәтиненің"
+R04,Database backup/recovery,0.35,600000,210000,Technology,"Деректер қайта құру"
+R17,Docker registry push қателігі,0.40,500000,200000,Technology,"Образ өндіргі"
+R11,FastAPI білік жеткіліксіз,0.40,450000,180000,Development,"Backend разработчи оқу"
+R09,React компонент сыйымдылығы,0.50,350000,175000,Technology,"UI/UX реализация 2+ апта"
+R10,Талаптар өзгеруі,0.35,500000,175000,Schedule,"PO деректер ауысуы"
+R03,API интеграция қиындығы,0.40,400000,160000,Development,"Database query slow"
+R08,Коммуникация/требования ауысуы,0.25,400000,100000,Communication,"Stakeholder өндіргі ауысуы"
+R19,Scope creep,0.25,400000,100000,Schedule,"Stakeholder жаңа талаптар"
+R12,Өндіргін сыйымдылығы жоқ,0.30,300000,90000,Technology,"Test данных жоқ"
+R05,R3 scope өндіргін,0.30,300000,90000,Schedule,"MVP+R2 ғана"
+R16,CSS framework өндіргін,0.35,250000,87500,Development,"Tailwind CSS ітеме ауысу"
+R15,Курс ауысуы/мерзім өндіргін,0.20,200000,40000,Communication,"15 апта => 18 апта"
+"CONTINGENCY РЕЗЕРВ (20 risk EMV sum)",,,,5057500,,Барлық тәуекелдің EMV-сы
+"MANAGEMENT РЕЗЕРВ (10%)",,,,505750,,Контингенция резервінің 10% буферы
+"БАРЛЫҒЫ РИСК РЕЗЕРВ",,,,"5,563,250",,Жалпы тәуекел резервінің қаржы (Contingency + Management)
