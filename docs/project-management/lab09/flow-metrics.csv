@@ -1,0 +1,13 @@
+Sprint,Story ID,Title,SP,Created,Ready,Started,In Review,Done,Cycle Time (days),Lead Time (days),Review Time (hours)
+Sprint 1,ЛЗ-01,Auth,3,1,1,1,2,3,2,2,8
+Sprint 1,ЛЗ-02,Delivery,5,1,1,2,3,4,2,3,8
+Sprint 1,ЛЗ-03,Business Case,5,1,2,3,4,5,2,4,8
+Sprint 1,ЛЗ-04,Requirements,3,2,2,4,5,6,2,4,8
+Sprint 1,ЛЗ-05,WBS/RACI,5,2,3,5,6,7,2,5,8
+Sprint 1,INFRA-01,Docker,0,1,1,1,2,3,2,2,8
+Sprint 2,ЛЗ-06,Monte Carlo,5,11,11,11,12,13,2,2,8
+Sprint 2,ЛЗ-07,Risk RAID,5,11,12,13,14,15,2,4,8
+Sprint 2,ЛЗ-08,SLA/SLO,3,12,12,14,15,16,2,4,8
+Sprint 2,ЛЗ-09,Agile Flow,5,12,13,15,16,17,2,5,8
+Sprint 2,ЛЗ-10,CI/CD DORA,3,13,14,16,17,18,2,5,8
+Sprint 2,INFRA-02,Prometheus,0,11,11,12,13,14,2,3,8
