@@ -9,9 +9,11 @@ for path in ("/health", "/docs", "/api/products"):
         assert response.status == 200
         if path == "/health":
             assert json.load(response)["status"] == "healthy"
+        print(f"Backend {path}: HTTP {response.status}")
 ' && docker exec techstore-frontend-lab10 node -e '
 fetch("http://127.0.0.1:5173/", {signal: AbortSignal.timeout(3000)})
-  .then(r => process.exit(r.status === 200 ? 0 : 1)).catch(() => process.exit(1))'; then
+  .then(r => { console.log("Frontend /: HTTP", r.status); process.exitCode = r.status === 200 ? 0 : 1; })
+  .catch(() => process.exit(1))'; then
         exit 0
     fi
     sleep 2

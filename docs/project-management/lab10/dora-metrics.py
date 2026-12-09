@@ -22,7 +22,8 @@ def record(status):
     if status == "started":
         event = {
             "environment": "lab10-test",
-            "build_url": env["BUILD_URL"],
+            "job": env["JOB_NAME"],
+            "build_number": int(env["BUILD_NUMBER"]),
             "commit": env["RELEASE"],
             "commit_time": env["COMMIT_TIME"],
             "started": now,
@@ -45,7 +46,7 @@ def hours(start, end):
 
 
 def calculate(events):
-    if len({e["build_url"] for e in events}) != len(events):
+    if len({(e["job"], e["build_number"]) for e in events}) != len(events):
         raise ValueError("Журналда қайталанған іске қосу бар")
     if any(e["environment"] != "lab10-test" for e in events):
         raise ValueError("Орналастыру ортасы қате")
