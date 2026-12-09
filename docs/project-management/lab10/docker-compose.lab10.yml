@@ -1,0 +1,35 @@
+# Бұрыннан жұмыс істейтін Lab10 желісі мен PostgreSQL қолданылады.
+services:
+  backend-lab10:
+    image: ${BACKEND_IMAGE:?}
+    container_name: techstore-backend-lab10
+    restart: on-failure
+    environment:
+      DATABASE_URL: ${LAB10_DATABASE_URL:?}
+      SECRET_KEY: ${LAB10_SECRET_KEY:?}
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+      ENVIRONMENT: test
+      OPENAI_API_KEY: ""
+    ports:
+      - "127.0.0.1:8001:8000"
+    networks: [techstore-lab10-network]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  frontend-lab10:
+    image: ${FRONTEND_IMAGE:?}
+    container_name: techstore-frontend-lab10
+    restart: on-failure
+    environment:
+      VITE_API_URL: http://localhost:8001
+      NODE_ENV: test
+    ports:
+      - "127.0.0.1:5174:5173"
+    networks: [techstore-lab10-network]
+networks:
+  techstore-lab10-network:
+    external: true
+    name: techstore-lab10_techstore-lab10-network
