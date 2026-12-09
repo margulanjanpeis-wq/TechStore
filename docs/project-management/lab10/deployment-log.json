@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "environment": "lab10-test",
+    "job": "TechStore-Lab10-Pipeline",
+    "build_number": 2,
+    "commit": "4a03dd034707a874cb36ac99451f80b9ea22f822",
+    "commit_time": "2026-12-09T15:01:45+05:00",
+    "started": "2026-12-09T10:02:26.458263+00:00",
+    "status": "success",
+    "success": "2026-12-09T10:02:32.411002+00:00"
+  }
+]
