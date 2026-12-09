@@ -6,6 +6,7 @@ import './Auth.css';
 function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError]       = useState('');
   const [loading, setLoading]   = useState(false);
 
@@ -44,12 +45,12 @@ function Login() {
 
         <form className="auth-form" onSubmit={handleSubmit}>
           <div className="auth-field">
-            <label>Пайдаланушы аты</label>
+            <label>Пайдаланушы аты немесе Email</label>
             <div className="auth-input-wrap">
               <span className="auth-input-icon">👤</span>
               <input
                 type="text"
-                placeholder="username"
+                placeholder="Логин немесе email"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
@@ -60,11 +61,11 @@ function Login() {
           </div>
 
           <div className="auth-field">
-            <label>Пароль</label>
+            <label>Құпиясөз</label>
             <div className="auth-input-wrap">
               <span className="auth-input-icon">🔒</span>
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -72,8 +73,24 @@ function Login() {
                 disabled={loading}
                 autoComplete="current-password"
               />
+              <button
+                type="button"
+                className="auth-password-toggle"
+                onClick={() => setShowPassword(v => !v)}
+                aria-label={showPassword ? 'Құпиясөзді жасыру' : 'Құпиясөзді көрсету'}
+                aria-pressed={showPassword}
+              >
+                {showPassword ? '🙈' : '👁'}
+              </button>
             </div>
           </div>
+
+          <Link
+            to="/forgot-password"
+            className="auth-forgot"
+          >
+            Құпиясөзді ұмыттыңыз ба?
+          </Link>
 
           <button type="submit" className="auth-submit" disabled={loading}>
             {loading ? '⏳ Кіруде...' : 'Кіру →'}

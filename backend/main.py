@@ -97,7 +97,16 @@ def login(
     db: Session = Depends(get_db),
     response: Response = None
 ):
-    user = db.query(models.User).filter(models.User.username == form_data.username).first()
+    identifier = form_data.username.strip()
+
+    user = db.query(models.User).filter(
+        models.User.username == identifier
+    ).first()
+
+    if user is None:
+        user = db.query(models.User).filter(
+            models.User.email == identifier
+        ).first()
     if not user or not auth.verify_password(form_data.password, user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -109,8 +118,14 @@ def login(
             detail="Аккаунт блокталған. Әкімшіге хабарласыңыз."
         )
 
-    access_token  = auth.create_access_token(data={"sub": user.username})
-    refresh_token = auth.create_refresh_token(username=user.username)
+    access_token  = auth.create_access_token(data={
+        "sub": user.username,
+        "pv": auth.password_version(user.password_hash)
+    })
+    refresh_token = auth.create_refresh_token(
+        username=user.username,
+        password_hash=user.password_hash
+    )
 
     # Refresh token → httpOnly cookie (JS оқи алмайды — XSS-тен қорғалған)
     response.set_cookie(
@@ -136,7 +151,8 @@ def refresh_token(
     if not token:
         raise HTTPException(status_code=401, detail="Refresh token жоқ, қайта кіріңіз")
 
-    username = auth.verify_refresh_token(token)
+    payload = auth.verify_refresh_token(token)
+    username = payload.get("sub") if payload else None
     if not username:
         raise HTTPException(status_code=401, detail="Refresh token жарамсыз немесе мерзімі өтті")
 
@@ -144,11 +160,27 @@ def refresh_token(
     if not user or not user.is_active:
         raise HTTPException(status_code=401, detail="Пайдаланушы табылмады немесе блокталған")
 
+    import secrets
+    version = payload.get("pv")
+    if not isinstance(version, str) or not secrets.compare_digest(
+        version, auth.password_version(user.password_hash)
+    ):
+        raise HTTPException(
+            status_code=401,
+            detail="Сессия жарамсыз. Қайта кіріңіз."
+        )
+
     # Жаңа access token
-    new_access_token = auth.create_access_token(data={"sub": user.username})
+    new_access_token = auth.create_access_token(data={
+        "sub": user.username,
+        "pv": auth.password_version(user.password_hash)
+    })
 
     # Refresh token-ді де жаңарту (rotation)
-    new_refresh_token = auth.create_refresh_token(username=user.username)
+    new_refresh_token = auth.create_refresh_token(
+        username=user.username,
+        password_hash=user.password_hash
+    )
     response.set_cookie(
         key="refresh_token",
         value=new_refresh_token,
@@ -753,3 +785,8 @@ def chat_health():
         "status": "healthy",
         "openai_configured": bool(__import__("os").getenv("OPENAI_API_KEY")),
     }
+
+
+# Password recovery endpoints
+from password_reset import router as password_reset_router
+app.include_router(password_reset_router)

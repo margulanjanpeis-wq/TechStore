@@ -12,6 +12,8 @@ function Register() {
   });
   const [error, setError]     = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [confirmPassword, setConfirmPassword] = useState('');
 
   const navigate = useNavigate();
   const register = useAuthStore((s) => s.register);
@@ -22,6 +24,16 @@ function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    if (formData.password.length < 8) {
+      setError('Құпиясөз кемінде 8 таңбадан тұруы керек.');
+      return;
+    }
+
+    if (formData.password !== confirmPassword) {
+      setError('Құпиясөздер сәйкес келмейді.');
+      return;
+    }
+
     setLoading(true);
     const result = await register(formData);
     if (result.success) {
@@ -101,16 +113,44 @@ function Register() {
           </div>
 
           <div className="auth-field">
-            <label>Пароль</label>
+            <label>Құпиясөз</label>
             <div className="auth-input-wrap">
               <span className="auth-input-icon">🔒</span>
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 name="password"
-                placeholder="Кемінде 6 таңба"
+                placeholder="Кемінде 8 таңба"
                 value={formData.password}
                 onChange={handleChange}
                 required
+                disabled={loading}
+                autoComplete="new-password"
+                minLength={8}
+              />
+              <button
+                type="button"
+                className="auth-password-toggle"
+                onClick={() => setShowPassword(v => !v)}
+                aria-label={showPassword ? 'Құпиясөзді жасыру' : 'Құпиясөзді көрсету'}
+                aria-pressed={showPassword}
+              >
+                {showPassword ? '🙈' : '👁'}
+              </button>
+            </div>
+          </div>
+
+
+          <div className="auth-field">
+            <label>Құпиясөзді қайталаңыз</label>
+            <div className="auth-input-wrap">
+              <span className="auth-input-icon">🔒</span>
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="Құпиясөзді қайта енгізіңіз"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                required
+                minLength={8}
                 disabled={loading}
                 autoComplete="new-password"
               />
