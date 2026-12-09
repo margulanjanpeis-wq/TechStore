@@ -90,37 +90,112 @@ DEFAULT_RESPONSE = (
 # ── Product search helper ─────────────────────────────────────────────────────
 
 def search_products(query: str, db: Session, limit: int = 3) -> list[dict]:
-    """Search products by name or brand matching the query words."""
-    words = [w for w in query.lower().split() if len(w) > 2]
-    if not words:
-        return []
+    q = query.lower().strip()
+    Product = models.Product
 
-    results = []
-    for word in words:
-        products = (
-            db.query(models.Product)
-            .filter(
-                models.Product.is_active == True,
-                (models.Product.name.ilike(f"%{word}%") |
-                 models.Product.brand.ilike(f"%{word}%") |
-                 models.Product.description.ilike(f"%{word}%"))
-            )
-            .limit(limit)
-            .all()
-        )
-        for p in products:
-            if not any(r["id"] == p.id for r in results):
-                results.append({
-                    "id": p.id,
-                    "name": p.name,
-                    "brand": p.brand,
-                    "price": float(p.price),
-                    "stock": p.stock_quantity,
-                })
-        if results:
+    items = db.query(Product).filter(
+        Product.is_active.is_(True),
+        Product.stock_quantity > 0
+    )
+
+    categories = [
+        (4, r"ноутбук|laptop|notebook|макбук|macbook"),
+        (1, r"видеокарт|gpu|graphics"),
+        (3, r"монитор|monitor"),
+        (5, r"пернетақта|клавиатур|keyboard"),
+        (6, r"тышқан|мышь|мышк|mouse"),
+        (8, r"орындық|кресло|chair"),
+        (7, r"playstation|ps5|ps4|dualsense"),
+        (2, r"компьютер|desktop|готовый пк")
+    ]
+
+    category_id = None
+
+    for cid, pattern in categories:
+        if re.search(pattern, q):
+            category_id = cid
             break
 
-    return results[:limit]
+    model = re.search(r"\b(rtx|gtx|rx)\s*(\d{4})\b", q)
+
+    if category_id is None and model:
+        category_id = 1
+
+    if category_id is not None:
+        items = items.filter(Product.category_id == category_id)
+
+    brands = [
+        "asus", "lenovo", "hp", "dell", "msi",
+        "acer", "apple", "razer", "logitech",
+        "samsung", "lg", "gigabyte", "sony",
+        "sapphire", "zotac", "corsair"
+    ]
+
+    selected_brands = [
+        brand for brand in brands
+        if re.search(r"\b" + re.escape(brand) + r"\b", q)
+    ]
+
+    if selected_brands:
+        from sqlalchemy import or_
+        items = items.filter(or_(*[
+            Product.brand.ilike(brand)
+            for brand in selected_brands
+        ]))
+
+    if model:
+        family, number = model.groups()
+        items = items.filter(
+            Product.name.ilike(f"%{family}%{number}%") |
+            Product.description.ilike(f"%{family}%{number}%")
+        )
+
+    budget = None
+
+    if re.search(r"дейін|до\s|бюджет|under|maximum", q):
+        match = re.search(
+            r"(\d+(?:[.,]\d+)?)\s*(млн|миллион|мың|тысяч|тыс|к|k)",
+            q
+        )
+
+        if match:
+            value = float(match.group(1).replace(",", "."))
+            unit = match.group(2)
+            budget = value * (
+                1000000 if unit in ("млн", "миллион") else 1000
+            )
+        else:
+            match = re.search(r"\d[\d ]{3,}", q)
+            if match:
+                budget = float(match.group().replace(" ", ""))
+
+    if budget is not None:
+        items = items.filter(Product.price <= budget)
+
+    if category_id == 4 and re.search(r"ойын|gaming|игров", q):
+        items = items.filter(
+            Product.description.ilike("%RTX%") |
+            Product.description.ilike("%GTX%") |
+            Product.description.ilike("%Radeon RX%")
+        )
+
+    if category_id is None and not model and not selected_brands:
+        return []
+
+    products = items.order_by(
+        Product.price.asc(), Product.id.asc()
+    ).limit(limit).all()
+
+    return [
+        {
+            "id": p.id,
+            "name": p.name,
+            "brand": p.brand,
+            "price": float(p.price),
+            "stock": p.stock_quantity,
+        }
+        for p in products
+    ]
 
 
 def format_product_results(products: list[dict]) -> str:
@@ -155,6 +230,38 @@ async def get_chatbot_response(
     message = message.strip()
     if not message:
         return {"response": "Сұрағыңызды жазыңыз.", "source": "validation"}
+
+    # Catalog-aware responses
+    catalog_pattern = (
+        r"ноутбук|laptop|notebook|macbook|макбук|"
+        r"видеокарт|gpu|graphics|rtx|gtx|rx\s*\d+|"
+        r"монитор|monitor|пернетақта|клавиатур|keyboard|"
+        r"тышқан|мышь|мышк|mouse|орындық|кресло|chair|"
+        r"playstation|ps5|ps4|dualsense|компьютер|desktop"
+    )
+
+    if db is not None and re.search(
+        catalog_pattern, message, re.IGNORECASE
+    ):
+        products = search_products(message, db)
+
+        if products:
+            return {
+                "response": (
+                    "Сұранысыңызға сәйкес каталогтағы тауарлар:"
+                    + format_product_results(products)
+                ),
+                "source": "product_search"
+            }
+
+        return {
+            "response": (
+                "Өкінішке қарай, көрсетілген талаптарыңызға "
+                "сәйкес қолда бар тауар табылмады. "
+                "Бюджетті немесе басқа параметрлерді өзгертіп көріңіз."
+            ),
+            "source": "product_search"
+        }
 
     # 1. Try OpenAI
     if use_ai and OPENAI_API_KEY:
