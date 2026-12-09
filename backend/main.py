@@ -10,6 +10,7 @@ import auth
 from database import engine, get_db
 from prometheus_client import Counter, Histogram, generate_latest
 from fastapi.responses import Response as PrometheusResponse
+import os
 import time
 import chatbot
 
@@ -34,7 +35,7 @@ app.add_middleware(
         "https://172.20.10.2",
         "http://172.20.10.3",
         "https://172.20.10.3",
-    ],
+    ] + (["http://localhost:5174"] if os.getenv("ENVIRONMENT") == "test" else []),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -1,7 +1,7 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 export const options = {
-  vus: 2, iterations: 20,
+  scenarios: { catalog: { executor: 'per-vu-iterations', vus: __ENV.PROFILE === 'r1' ? 100 : 2, iterations: __ENV.PROFILE === 'r1' ? 2 : 10, maxDuration: '30s' } },
   thresholds: { http_req_duration: ['p(95)<500'], checks: ['rate==1'] }
 };
 export default function () {
