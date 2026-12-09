@@ -50,7 +50,7 @@ def project_snapshot():
                 wip_documented=LIMITS, wip_enforcement=None)
 
 
-def collect(day):
+def collect(day, output_dir):
     timer = perf_counter()
     start = datetime.combine(day, time(), TZ)
     end = start + timedelta(days=7)
@@ -103,7 +103,8 @@ def collect(day):
                      if data[key] is not None}
     data["counts"]["jenkins_ci"] = None if jenkins is None else len(data["jenkins_ci"])
     data["collection_seconds"] = round(perf_counter()-timer, 3)
-    target = ROOT / "reports" / f"{day}.json"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    target = output_dir / f"{day}.json"
     target.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     print(target.name, data["counts"], data["collection_seconds"])
 
@@ -111,4 +112,6 @@ def collect(day):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("start", type=date.fromisoformat)
-    collect(parser.parse_args().start)
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "reports")
+    args = parser.parse_args()
+    collect(args.start, args.output_dir)
