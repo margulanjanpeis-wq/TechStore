@@ -1,0 +1,15 @@
+{
+  "model": "qwen2.5:1.5b",
+  "version": "0.40.21",
+  "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "temperature": 0,
+  "available": [
+    "none",
+    "risks",
+    "backlog"
+  ],
+  "raw": "{\"recommendation\": \"none\"}",
+  "rendered_choice": "none",
+  "fallback": null,
+  "seconds": 0.544
+}

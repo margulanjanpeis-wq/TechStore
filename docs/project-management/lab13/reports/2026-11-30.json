@@ -1,0 +1,498 @@
+{
+  "start": "2026-11-30T00:00:00+05:00",
+  "end_exclusive": "2026-12-07T00:00:00+05:00",
+  "timezone": "UTC+05:00",
+  "collected_at": "2026-12-09T16:01:06.322599+05:00",
+  "remote_main": "caf471903bc6c2343a334a35cdc5c17d2f5227fc",
+  "board": {
+    "at": "2026-12-09T16:01:06.259251+05:00",
+    "historical_statuses": null,
+    "counts": {
+      "Backlog": 20,
+      "Ready": 0,
+      "In Progress": 1,
+      "In Review": 2,
+      "Blocked": 0,
+      "Done": 3
+    },
+    "items": [
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhMXxpM",
+        "number": 1,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/1",
+        "title": "ЛЗ 03 — Бизнес-кейс және қаржылық модель",
+        "type": "Issue",
+        "status": "In Progress"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhMXx54",
+        "number": 2,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/2",
+        "title": "ЛЗ 04 — Талаптар, Story Map және Backlog",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhMXyB8",
+        "number": 3,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/3",
+        "title": "ЛЗ 05 — WBS, RACI және Release Plan",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhMXyMI",
+        "number": 4,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/4",
+        "title": "ЛЗ 06 — Monte Carlo және бағалау",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhMXync",
+        "number": 5,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/5",
+        "title": "ЛЗ 07 — Тәуекелдер және қауіпсіздік",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhMXyxE",
+        "number": 6,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/6",
+        "title": "ЛЗ 08 — SLA, SLO және бюджет",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhMXy8U",
+        "number": 7,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/7",
+        "title": "ЛЗ 09 — Agile және спринттер",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhMXzHk",
+        "number": 8,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/8",
+        "title": "ЛЗ 10 — CI/CD және DORA метрикалары",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhMXzQA",
+        "number": 9,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/9",
+        "title": "ЛЗ 11 — Тестілеу және UAT",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhMXzj4",
+        "number": 10,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/10",
+        "title": "ЛЗ 12 — ЖИ компонентін бағалау",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhMXzwM",
+        "number": 11,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/11",
+        "title": "ЛЗ 13 — ЖИ менеджер ассистенті",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhMXz3M",
+        "number": 12,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/12",
+        "title": "ЛЗ 14 — WSJF және Dashboard",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhMXz94",
+        "number": 13,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/13",
+        "title": "ЛЗ 15 — Жобаны қорғау",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhMX0YY",
+        "number": 15,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/15",
+        "title": "ЛЗ 01 — Еңбек нарығы және сәтсіз жоба",
+        "type": "Issue",
+        "status": "In Review"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhMX0Pk",
+        "number": 14,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/14",
+        "title": "ЛЗ 02 — Delivery моделі және жұмыс ортасы",
+        "type": "Issue",
+        "status": "In Review"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhNvYrY",
+        "number": 16,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/16",
+        "title": "R21: Python-jose осалдықтарын жою",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhNvY-Y",
+        "number": 17,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/17",
+        "title": "R22: Python-multipart осалдықтарын жою",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhNvZJY",
+        "number": 18,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/18",
+        "title": "R07: SSL жеке кілтінің қауіпсіздігін қамтамасыз ету",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhP0LqU",
+        "number": 19,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/19",
+        "title": "QA-1. Lab10 каталогын дайындау",
+        "type": "Issue",
+        "status": "Done"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhP0L_o",
+        "number": 20,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/20",
+        "title": "QA-2. Lab10 frontend origin рұқсатын баптау",
+        "type": "Issue",
+        "status": "Done"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhP0MBk",
+        "number": 21,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/21",
+        "title": "QA-3. Мобильді тіркелу бетін сыйғызу",
+        "type": "Issue",
+        "status": "Done"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhP0MEI",
+        "number": 22,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/22",
+        "title": "PM-1. Журнал жазушының регрессиялық тесті",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhP0MHA",
+        "number": 23,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/23",
+        "title": "PM-2. Журнал схемасын құрастыруға дейін тексеру",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhP0MJg",
+        "number": 24,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/24",
+        "title": "PM-3. Жинақ пен орналастыру нәтижесін салыстыру",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhP0WrI",
+        "number": 25,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/25",
+        "title": "Lab10 каталог API жауабын 100 пайдаланушыда жеделдету",
+        "type": "Issue",
+        "status": "Backlog"
+      },
+      {
+        "id": "PVTI_lAHOD7WwBM4BtdLbzhP0Wtw",
+        "number": 26,
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/26",
+        "title": "Lab10 каталогының алғашқы ашылуын жеделдету",
+        "type": "Issue",
+        "status": "Backlog"
+      }
+    ],
+    "wip_documented": {
+      "Ready": 10,
+      "In Progress": 3,
+      "In Review": 2,
+      "Blocked": 2
+    },
+    "wip_enforcement": null,
+    "open_work": [
+      {
+        "number": 26,
+        "title": "Lab10 каталогының алғашқы ашылуын жеделдету",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/26",
+        "state": "open"
+      },
+      {
+        "number": 25,
+        "title": "Lab10 каталог API жауабын 100 пайдаланушыда жеделдету",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/25",
+        "state": "open"
+      },
+      {
+        "number": 24,
+        "title": "PM-3. Жинақ пен орналастыру нәтижесін салыстыру",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/24",
+        "state": "open"
+      },
+      {
+        "number": 23,
+        "title": "PM-2. Журнал схемасын құрастыруға дейін тексеру",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/23",
+        "state": "open"
+      },
+      {
+        "number": 22,
+        "title": "PM-1. Журнал жазушының регрессиялық тесті",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/22",
+        "state": "open"
+      },
+      {
+        "number": 18,
+        "title": "R07: SSL жеке кілтінің қауіпсіздігін қамтамасыз ету",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/18",
+        "state": "open"
+      },
+      {
+        "number": 17,
+        "title": "R22: Python-multipart осалдықтарын жою",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/17",
+        "state": "open"
+      },
+      {
+        "number": 16,
+        "title": "R21: Python-jose осалдықтарын жою",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/16",
+        "state": "open"
+      },
+      {
+        "number": 15,
+        "title": "ЛЗ 01 — Еңбек нарығы және сәтсіз жоба",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/15",
+        "state": "open"
+      },
+      {
+        "number": 14,
+        "title": "ЛЗ 02 — Delivery моделі және жұмыс ортасы",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/14",
+        "state": "open"
+      },
+      {
+        "number": 13,
+        "title": "ЛЗ 15 — Жобаны қорғау",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/13",
+        "state": "open"
+      },
+      {
+        "number": 12,
+        "title": "ЛЗ 14 — WSJF және Dashboard",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/12",
+        "state": "open"
+      },
+      {
+        "number": 11,
+        "title": "ЛЗ 13 — ЖИ менеджер ассистенті",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/11",
+        "state": "open"
+      },
+      {
+        "number": 10,
+        "title": "ЛЗ 12 — ЖИ компонентін бағалау",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/10",
+        "state": "open"
+      },
+      {
+        "number": 9,
+        "title": "ЛЗ 11 — Тестілеу және UAT",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/9",
+        "state": "open"
+      },
+      {
+        "number": 8,
+        "title": "ЛЗ 10 — CI/CD және DORA метрикалары",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/8",
+        "state": "open"
+      },
+      {
+        "number": 7,
+        "title": "ЛЗ 09 — Agile және спринттер",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/7",
+        "state": "open"
+      },
+      {
+        "number": 6,
+        "title": "ЛЗ 08 — SLA, SLO және бюджет",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/6",
+        "state": "open"
+      },
+      {
+        "number": 5,
+        "title": "ЛЗ 07 — Тәуекелдер және қауіпсіздік",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/5",
+        "state": "open"
+      },
+      {
+        "number": 4,
+        "title": "ЛЗ 06 — Monte Carlo және бағалау",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/4",
+        "state": "open"
+      },
+      {
+        "number": 3,
+        "title": "ЛЗ 05 — WBS, RACI және Release Plan",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/3",
+        "state": "open"
+      },
+      {
+        "number": 2,
+        "title": "ЛЗ 04 — Талаптар, Story Map және Backlog",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/2",
+        "state": "open"
+      },
+      {
+        "number": 1,
+        "title": "ЛЗ 03 — Бизнес-кейс және қаржылық модель",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/1",
+        "state": "open"
+      }
+    ],
+    "open_risks": [
+      {
+        "number": 18,
+        "title": "R07: SSL жеке кілтінің қауіпсіздігін қамтамасыз ету",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/18",
+        "state": "open"
+      },
+      {
+        "number": 17,
+        "title": "R22: Python-multipart осалдықтарын жою",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/17",
+        "state": "open"
+      },
+      {
+        "number": 16,
+        "title": "R21: Python-jose осалдықтарын жою",
+        "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/16",
+        "state": "open"
+      }
+    ]
+  },
+  "commits": [
+    {
+      "sha": "85fd0e8fa1aa8637bc86ecbe38df80e2e360cd8e",
+      "summary": "fix: remove lab09 authorization examples",
+      "url": "https://github.com/margulanjanpeis-wq/TechStore/commit/85fd0e8fa1aa8637bc86ecbe38df80e2e360cd8e",
+      "at": "2026-12-02T13:29:44Z"
+    },
+    {
+      "sha": "7a99b5110e69fd17a53184d8cc8e5844f0d61a84",
+      "summary": "docs: add lab09 agile workflow and sprint management",
+      "url": "https://github.com/margulanjanpeis-wq/TechStore/commit/7a99b5110e69fd17a53184d8cc8e5844f0d61a84",
+      "at": "2026-12-02T13:25:54Z"
+    },
+    {
+      "sha": "47eb108184f9ee1d4d1d0e6b1c07f05ae51d1d8b",
+      "summary": "docs: add lab08 operational planning and budget",
+      "url": "https://github.com/margulanjanpeis-wq/TechStore/commit/47eb108184f9ee1d4d1d0e6b1c07f05ae51d1d8b",
+      "at": "2026-12-02T11:52:58Z"
+    },
+    {
+      "sha": "c5637d406cb9da8f56ee4c49f709ceebe034aaef",
+      "summary": "docs: add lab07 risk management and security",
+      "url": "https://github.com/margulanjanpeis-wq/TechStore/commit/c5637d406cb9da8f56ee4c49f709ceebe034aaef",
+      "at": "2026-12-02T11:25:06Z"
+    },
+    {
+      "sha": "6a6b43c06955c6ed9331b881f20332886255eac5",
+      "summary": "docs: add project management labs 03-06",
+      "url": "https://github.com/margulanjanpeis-wq/TechStore/commit/6a6b43c06955c6ed9331b881f20332886255eac5",
+      "at": "2026-11-30T09:42:46Z"
+    }
+  ],
+  "opened": [
+    {
+      "number": 18,
+      "title": "R07: SSL жеке кілтінің қауіпсіздігін қамтамасыз ету",
+      "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/18",
+      "state": "open",
+      "at": "2026-12-02T11:21:27Z"
+    },
+    {
+      "number": 17,
+      "title": "R22: Python-multipart осалдықтарын жою",
+      "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/17",
+      "state": "open",
+      "at": "2026-12-02T11:21:19Z"
+    },
+    {
+      "number": 16,
+      "title": "R21: Python-jose осалдықтарын жою",
+      "url": "https://github.com/margulanjanpeis-wq/TechStore/issues/16",
+      "state": "open",
+      "at": "2026-12-02T11:21:04Z"
+    }
+  ],
+  "closed": [],
+  "pull_requests": [],
+  "github_ci": [],
+  "github_deployments": [],
+  "lab10_deployments": [],
+  "lab10_published_evidence": [
+    {
+      "environment": "lab10-test",
+      "job": "TechStore-Lab10-Pipeline",
+      "build_number": 2,
+      "commit": "4a03dd034707a874cb36ac99451f80b9ea22f822",
+      "commit_time": "2026-12-09T15:01:45+05:00",
+      "started": "2026-12-09T10:02:26.458263+00:00",
+      "status": "success",
+      "success": "2026-12-09T10:02:32.411002+00:00"
+    }
+  ],
+  "jenkins_observed": [
+    {
+      "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+      "number": 2,
+      "result": "SUCCESS",
+      "timestamp": 1796810527574,
+      "url": "http://127.0.0.1:8090/job/TechStore-Lab10-Pipeline/2/",
+      "at": "2026-12-09T10:02:07.574000+00:00"
+    },
+    {
+      "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+      "number": 1,
+      "result": "FAILURE",
+      "timestamp": 1796810335251,
+      "url": "http://127.0.0.1:8090/job/TechStore-Lab10-Pipeline/1/",
+      "at": "2026-12-09T09:58:55.251000+00:00"
+    }
+  ],
+  "jenkins_ci": [],
+  "counts": {
+    "commits": 5,
+    "opened": 3,
+    "closed": 0,
+    "pull_requests": 0,
+    "github_ci": 0,
+    "github_deployments": 0,
+    "lab10_deployments": 0,
+    "jenkins_ci": 0
+  },
+  "collection_seconds": 12.308
+}
